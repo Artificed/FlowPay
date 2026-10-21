@@ -8,7 +8,7 @@ FlowPay is a digital wallet with multi-currency balances, deposits, transfers an
 
 ## Architecture on AWS
 
-![FlowPay on AWS](docs/architecture/aws.png)
+![FlowPay on AWS](docs/architecture/aws.webp)
 
 The frontend is a React build in a private S3 bucket behind CloudFront at `flowpay.my.id`. The API at `api.flowpay.my.id` is an Application Load Balancer in front of the Go backend on ECS Fargate, and the backend starts every transfer as a workflow on a self-hosted Temporal server, also on Fargate. Both keep their data in RDS PostgreSQL, and inside the VPC everything except the load balancer runs in private subnets.
 
@@ -26,7 +26,7 @@ The frontend is a React build in a private S3 bucket behind CloudFront at `flowp
 
 ### CI/CD
 
-![FlowPay CI/CD](docs/architecture/cicd.png)
+![FlowPay CI/CD](docs/architecture/cicd.webp)
 
 - [`backend-image.yml`](.github/workflows/backend-image.yml) builds the ARM64 backend image and pushes it to ECR when backend code changes on `main`.
 - [`frontend.yml`](.github/workflows/frontend.yml) builds the frontend and uploads it to S3 with the cache headers above when frontend code changes on `main`.
